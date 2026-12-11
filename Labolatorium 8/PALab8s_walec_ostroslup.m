@@ -28,8 +28,8 @@ Kw = 1/(T3*s + 1);
 Ko = Km*Kw;
 
 %Dobór różnych a
-a = [0.1 0.01 0.005 0.001];
-deltah20 = 0.1*h20;
+a = [0.1 0.01 0.005];
+deltah20 = 0.2*h20;
 Beta = deltah20/K;
 Tf = 30;
 Kf = 1/((s*Tf + 1)^2);
@@ -53,18 +53,18 @@ K1 = kp/(1 + s*Tp1);
 K2 = kp/(1 + s*Tp2);
 
 %% Symulacja
-w = deltah20*[1/3 2/3 1/2 3/2];
+w = deltah20*[1/3 2/3 1/2];
 out = sim('PALab8s.slx');
 tout = out.tout;
 
-%% I.1. Cztery wartości zadane
-odpowiedzi = {out.yw1a1, out.yw2a1, out.yw3a1, out.yw4a1};
+%% I.1. Trzy wartości zadane
+odpowiedzi = {out.yw1a1, out.yw2a1, out.yw3a1};
 opisy_w = {'deltah20/3', '2*deltah20/3', 'deltah20/2', '3*deltah20/2'};
 
 figure('Name', 'I.1. Wpływ wartości zadanej');
 tiledlayout(2, 2);
 
-for nr = 1:4
+for nr = 1:length(w)
     nexttile;
     hold on;
     plot(tout, odpowiedzi{nr}(:,2), 'b-');
@@ -85,7 +85,7 @@ end
 %% I.2. Wpływ histerezy przy stałej wartości zadanej
 figure('Name', 'I.2. Wpływ histerezy');
 plot(tout, out.yw3a1_, tout, out.yw3a2_, ...
-     tout, out.yw3a3_, tout, out.yw3a4_);
+     tout, out.yw3a3_);
 hold on;
 yline(w(3), '--');
 hold off;
@@ -94,16 +94,16 @@ grid on;
 title('\Delta w = deltah20/2');
 xlabel('Czas [s]');
 ylabel('\Delta y [m]');
-legend('a = 0.1', 'a = 0.01', 'a = 0.005', 'a = 0.001', ...
+legend('a = 0.1', 'a = 0.01', 'a = 0.005', ...
        '\Delta w', 'Location', 'best');
 
 %% II.3. Porównanie przekaźnika z korekcją i PID
-y_kor = {out.yw1a1_2, out.yw2a1_2, out.yw3a1_2, out.yw4a1_2};
-y_pid = {out.yw1a1_3, out.yw2a1_3, out.yw3a_3, out.yw4a1_3};
-u_kor = {out.uw1a1_2, out.uw2a1_2, out.uw3a1_2, out.uw4a1_2};
-u_pid = {out.uw1a1_3, out.uw2a1_3, out.uw3a1_3, out.uw4a1_3};
+y_kor = {out.yw1a1_2, out.yw2a1_2, out.yw3a1_2};
+y_pid = {out.yw1a1_3, out.yw2a1_3, out.yw3a_3 };
+u_kor = {out.uw1a1_2, out.uw2a1_2, out.uw3a1_2};
+u_pid = {out.uw1a1_3, out.uw2a1_3, out.uw3a1_3};
 
-for nr = 1:4
+for nr = 1:3
     figure('Name', sprintf('II.3. Porównanie dla w%d', nr));
     tiledlayout(2, 1);
 
